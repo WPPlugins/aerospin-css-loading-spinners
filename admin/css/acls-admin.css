@@ -1,0 +1,2152 @@
+/*
+ * CP Spinners - Admin Stylesheet
+ *
+ * Styles the CP Spinners settings page, admin preview, spinner picker,
+ * form controls, sidebar help, relocated admin notices, and responsive layout.
+ *
+ * @package CP_Spinners
+ */
+
+/* ==========================================================================
+	SECTION 1: Design Tokens
+	========================================================================== */
+
+.acls-wrap {
+	--acls-brand-navy: #10233f;
+	--acls-brand-navy-dark: #0b1a30;
+	--acls-primary: #1557c0;
+	--acls-primary-dark: #0b347b;
+	--acls-primary-soft: #f4f8ff;
+	--acls-primary-light: #5ca8ff;
+	--acls-accent: #7fd4ff;
+	--acls-surface: #ffffff;
+	--acls-surface-soft: #f4f8ff;
+	--acls-surface-tint: #edf4ff;
+	--acls-surface-subtle: #f8fafc;
+	--acls-border: rgba(21, 87, 192, 0.15);
+	--acls-border-soft: #e2e8f0;
+	--acls-border-hover: #b8cbe8;
+	--acls-text: #10233f;
+	--acls-text-muted: #5c6f89;
+	--acls-text-soft: #64748b;
+	--acls-success: #059669;
+	--acls-warning: #d97706;
+	--acls-error: #dc2626;
+	--acls-radius: 12px;
+	--acls-radius-sm: 8px;
+	--acls-shadow: 0 10px 28px rgba(16, 35, 63, 0.07);
+	--acls-shadow-hover: 0 14px 34px rgba(16, 35, 63, 0.12);
+	--acls-shadow-blue: 0 8px 24px rgba(21, 87, 192, 0.16);
+	--acls-focus: 0 0 0 2px #ffffff, 0 0 0 4px var(--acls-primary);
+
+	max-width: 1200px;
+	margin-top: 24px;
+	color: var(--acls-text);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.acls-wrap * {
+	box-sizing: border-box;
+}
+
+.acls-wrap a {
+	color: var(--acls-primary);
+}
+
+.acls-wrap a:hover,
+.acls-wrap a:focus {
+	color: var(--acls-primary-dark);
+}
+
+/*
+ * WordPress and third-party admin notices should appear before .acls-wrap.
+ * These rules improve spacing when WordPress renders them normally and when
+ * CP Spinners relocates notices that were injected inside the plugin wrapper.
+ * Global notices must not be manually printed inside the CP Spinners wrapper.
+ */
+.toplevel_page_acls-settings .notice,
+.toplevel_page_acls-settings .updated,
+.toplevel_page_acls-settings .error,
+.toplevel_page_acls-settings .update-nag,
+.settings_page_acls-settings .notice,
+.settings_page_acls-settings .updated,
+.settings_page_acls-settings .error,
+.settings_page_acls-settings .update-nag,
+.toplevel_page_aerospin-css-loading-spinners .notice,
+.toplevel_page_aerospin-css-loading-spinners .updated,
+.toplevel_page_aerospin-css-loading-spinners .error,
+.toplevel_page_aerospin-css-loading-spinners .update-nag,
+.settings_page_aerospin-css-loading-spinners .notice,
+.settings_page_aerospin-css-loading-spinners .updated,
+.settings_page_aerospin-css-loading-spinners .error,
+.settings_page_aerospin-css-loading-spinners .update-nag,
+.settings_page_pure-css-spinners .notice,
+.settings_page_pure-css-spinners .updated,
+.settings_page_pure-css-spinners .error,
+.settings_page_pure-css-spinners .update-nag,
+.settings_page_clearpath-spinners .notice,
+.settings_page_clearpath-spinners .updated,
+.settings_page_clearpath-spinners .error,
+.settings_page_clearpath-spinners .update-nag,
+.settings_page_cp-spinners .notice,
+.settings_page_cp-spinners .updated,
+.settings_page_cp-spinners .error,
+.settings_page_cp-spinners .update-nag {
+	margin-top: 12px;
+	margin-bottom: 12px;
+}
+
+.toplevel_page_acls-settings .notice + .acls-wrap,
+.toplevel_page_acls-settings .updated + .acls-wrap,
+.toplevel_page_acls-settings .error + .acls-wrap,
+.toplevel_page_acls-settings .update-nag + .acls-wrap,
+.toplevel_page_acls-settings #acls-admin-notice-mount + .acls-wrap,
+.settings_page_acls-settings .notice + .acls-wrap,
+.settings_page_acls-settings .updated + .acls-wrap,
+.settings_page_acls-settings .error + .acls-wrap,
+.settings_page_acls-settings .update-nag + .acls-wrap,
+.settings_page_acls-settings #acls-admin-notice-mount + .acls-wrap,
+.toplevel_page_aerospin-css-loading-spinners .notice + .acls-wrap,
+.toplevel_page_aerospin-css-loading-spinners .updated + .acls-wrap,
+.toplevel_page_aerospin-css-loading-spinners .error + .acls-wrap,
+.toplevel_page_aerospin-css-loading-spinners .update-nag + .acls-wrap,
+.toplevel_page_aerospin-css-loading-spinners #acls-admin-notice-mount + .acls-wrap,
+.settings_page_aerospin-css-loading-spinners .notice + .acls-wrap,
+.settings_page_aerospin-css-loading-spinners .updated + .acls-wrap,
+.settings_page_aerospin-css-loading-spinners .error + .acls-wrap,
+.settings_page_aerospin-css-loading-spinners .update-nag + .acls-wrap,
+.settings_page_aerospin-css-loading-spinners #acls-admin-notice-mount + .acls-wrap,
+.settings_page_pure-css-spinners .notice + .acls-wrap,
+.settings_page_pure-css-spinners .updated + .acls-wrap,
+.settings_page_pure-css-spinners .error + .acls-wrap,
+.settings_page_pure-css-spinners .update-nag + .acls-wrap,
+.settings_page_pure-css-spinners #acls-admin-notice-mount + .acls-wrap,
+.settings_page_clearpath-spinners .notice + .acls-wrap,
+.settings_page_clearpath-spinners .updated + .acls-wrap,
+.settings_page_clearpath-spinners .error + .acls-wrap,
+.settings_page_clearpath-spinners .update-nag + .acls-wrap,
+.settings_page_clearpath-spinners #acls-admin-notice-mount + .acls-wrap,
+.settings_page_cp-spinners .notice + .acls-wrap,
+.settings_page_cp-spinners .updated + .acls-wrap,
+.settings_page_cp-spinners .error + .acls-wrap,
+.settings_page_cp-spinners .update-nag + .acls-wrap,
+.settings_page_cp-spinners #acls-admin-notice-mount + .acls-wrap {
+	margin-top: 18px;
+}
+
+.toplevel_page_acls-settings #acls-admin-notice-mount,
+.toplevel_page_acls-settings .acls-admin-notice-mount,
+.settings_page_acls-settings #acls-admin-notice-mount,
+.settings_page_acls-settings .acls-admin-notice-mount,
+.toplevel_page_aerospin-css-loading-spinners #acls-admin-notice-mount,
+.toplevel_page_aerospin-css-loading-spinners .acls-admin-notice-mount,
+.settings_page_aerospin-css-loading-spinners #acls-admin-notice-mount,
+.settings_page_aerospin-css-loading-spinners .acls-admin-notice-mount,
+.settings_page_pure-css-spinners #acls-admin-notice-mount,
+.settings_page_pure-css-spinners .acls-admin-notice-mount,
+.settings_page_clearpath-spinners #acls-admin-notice-mount,
+.settings_page_clearpath-spinners .acls-admin-notice-mount,
+.settings_page_cp-spinners #acls-admin-notice-mount,
+.settings_page_cp-spinners .acls-admin-notice-mount {
+	max-width: 1200px;
+	margin-top: 16px;
+	margin-bottom: 0;
+	padding: 0;
+}
+
+.toplevel_page_acls-settings #acls-admin-notice-mount:empty,
+.toplevel_page_acls-settings .acls-admin-notice-mount:empty,
+.settings_page_acls-settings #acls-admin-notice-mount:empty,
+.settings_page_acls-settings .acls-admin-notice-mount:empty,
+.toplevel_page_aerospin-css-loading-spinners #acls-admin-notice-mount:empty,
+.toplevel_page_aerospin-css-loading-spinners .acls-admin-notice-mount:empty,
+.settings_page_aerospin-css-loading-spinners #acls-admin-notice-mount:empty,
+.settings_page_aerospin-css-loading-spinners .acls-admin-notice-mount:empty,
+.settings_page_pure-css-spinners #acls-admin-notice-mount:empty,
+.settings_page_pure-css-spinners .acls-admin-notice-mount:empty,
+.settings_page_clearpath-spinners #acls-admin-notice-mount:empty,
+.settings_page_clearpath-spinners .acls-admin-notice-mount:empty,
+.settings_page_cp-spinners #acls-admin-notice-mount:empty,
+.settings_page_cp-spinners .acls-admin-notice-mount:empty {
+	display: none;
+}
+
+.toplevel_page_acls-settings #acls-admin-notice-mount .notice,
+.toplevel_page_acls-settings #acls-admin-notice-mount .updated,
+.toplevel_page_acls-settings #acls-admin-notice-mount .error,
+.toplevel_page_acls-settings #acls-admin-notice-mount .update-nag,
+.toplevel_page_acls-settings .acls-admin-notice-mount .notice,
+.toplevel_page_acls-settings .acls-admin-notice-mount .updated,
+.toplevel_page_acls-settings .acls-admin-notice-mount .error,
+.toplevel_page_acls-settings .acls-admin-notice-mount .update-nag,
+.settings_page_acls-settings #acls-admin-notice-mount .notice,
+.settings_page_acls-settings #acls-admin-notice-mount .updated,
+.settings_page_acls-settings #acls-admin-notice-mount .error,
+.settings_page_acls-settings #acls-admin-notice-mount .update-nag,
+.settings_page_acls-settings .acls-admin-notice-mount .notice,
+.settings_page_acls-settings .acls-admin-notice-mount .updated,
+.settings_page_acls-settings .acls-admin-notice-mount .error,
+.settings_page_acls-settings .acls-admin-notice-mount .update-nag,
+.toplevel_page_aerospin-css-loading-spinners #acls-admin-notice-mount .notice,
+.toplevel_page_aerospin-css-loading-spinners #acls-admin-notice-mount .updated,
+.toplevel_page_aerospin-css-loading-spinners #acls-admin-notice-mount .error,
+.toplevel_page_aerospin-css-loading-spinners #acls-admin-notice-mount .update-nag,
+.toplevel_page_aerospin-css-loading-spinners .acls-admin-notice-mount .notice,
+.toplevel_page_aerospin-css-loading-spinners .acls-admin-notice-mount .updated,
+.toplevel_page_aerospin-css-loading-spinners .acls-admin-notice-mount .error,
+.toplevel_page_aerospin-css-loading-spinners .acls-admin-notice-mount .update-nag,
+.settings_page_aerospin-css-loading-spinners #acls-admin-notice-mount .notice,
+.settings_page_aerospin-css-loading-spinners #acls-admin-notice-mount .updated,
+.settings_page_aerospin-css-loading-spinners #acls-admin-notice-mount .error,
+.settings_page_aerospin-css-loading-spinners #acls-admin-notice-mount .update-nag,
+.settings_page_aerospin-css-loading-spinners .acls-admin-notice-mount .notice,
+.settings_page_aerospin-css-loading-spinners .acls-admin-notice-mount .updated,
+.settings_page_aerospin-css-loading-spinners .acls-admin-notice-mount .error,
+.settings_page_aerospin-css-loading-spinners .acls-admin-notice-mount .update-nag,
+.settings_page_clearpath-spinners #acls-admin-notice-mount .notice,
+.settings_page_clearpath-spinners #acls-admin-notice-mount .updated,
+.settings_page_clearpath-spinners #acls-admin-notice-mount .error,
+.settings_page_clearpath-spinners #acls-admin-notice-mount .update-nag,
+.settings_page_clearpath-spinners .acls-admin-notice-mount .notice,
+.settings_page_clearpath-spinners .acls-admin-notice-mount .updated,
+.settings_page_clearpath-spinners .acls-admin-notice-mount .error,
+.settings_page_clearpath-spinners .acls-admin-notice-mount .update-nag,
+.settings_page_cp-spinners #acls-admin-notice-mount .notice,
+.settings_page_cp-spinners #acls-admin-notice-mount .updated,
+.settings_page_cp-spinners #acls-admin-notice-mount .error,
+.settings_page_cp-spinners #acls-admin-notice-mount .update-nag,
+.settings_page_cp-spinners .acls-admin-notice-mount .notice,
+.settings_page_cp-spinners .acls-admin-notice-mount .updated,
+.settings_page_cp-spinners .acls-admin-notice-mount .error,
+.settings_page_cp-spinners .acls-admin-notice-mount .update-nag {
+	margin-right: 0;
+	margin-left: 0;
+}
+
+.toplevel_page_acls-settings .acls-relocated-admin-notice,
+.settings_page_acls-settings .acls-relocated-admin-notice,
+.toplevel_page_aerospin-css-loading-spinners .acls-relocated-admin-notice,
+.settings_page_aerospin-css-loading-spinners .acls-relocated-admin-notice,
+.settings_page_pure-css-spinners .acls-relocated-admin-notice,
+.settings_page_clearpath-spinners .acls-relocated-admin-notice,
+.settings_page_cp-spinners .acls-relocated-admin-notice {
+	display: block;
+	width: auto;
+}
+
+/* ==========================================================================
+	SECTION 2: Accessibility Utilities
+	========================================================================== */
+
+.acls-screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	border: 0;
+	word-wrap: normal;
+}
+
+.acls-wrap :focus-visible {
+	outline: 2px solid var(--acls-primary);
+	outline-offset: 2px;
+}
+
+.acls-wrap button:focus-visible,
+.acls-wrap input:focus-visible,
+.acls-wrap textarea:focus-visible,
+.acls-wrap select:focus-visible,
+.acls-wrap a:focus-visible {
+	outline: none;
+	box-shadow: var(--acls-focus);
+}
+
+.acls-wrap [aria-disabled="true"],
+.acls-wrap .is-disabled {
+	cursor: not-allowed;
+	opacity: 0.62;
+}
+
+/* ==========================================================================
+	SECTION 3: Layout
+	========================================================================== */
+
+.acls-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 24px;
+	align-items: start;
+	margin-top: 24px;
+}
+
+.acls-main-column,
+.acls-sidebar-column {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+/* Sidebar and cards scroll naturally with page flow */
+.acls-sticky-card,
+.acls-sidebar-column,
+.acls-sidebar-column .acls-card {
+	position: relative;
+	top: auto;
+}
+
+/* Ensure background always scrolls with the page */
+body.toplevel_page_acls-settings,
+body.toplevel_page_acls-settings #wpwrap,
+body.toplevel_page_acls-settings #wpcontent,
+body.toplevel_page_acls-settings #wpbody-content,
+body.settings_page_acls-settings,
+body.settings_page_acls-settings #wpwrap,
+body.settings_page_acls-settings #wpcontent,
+body.settings_page_acls-settings #wpbody-content,
+body.toplevel_page_aerospin-css-loading-spinners,
+body.toplevel_page_aerospin-css-loading-spinners #wpwrap,
+body.toplevel_page_aerospin-css-loading-spinners #wpcontent,
+body.toplevel_page_aerospin-css-loading-spinners #wpbody-content,
+body.settings_page_aerospin-css-loading-spinners,
+body.settings_page_aerospin-css-loading-spinners #wpwrap,
+body.settings_page_aerospin-css-loading-spinners #wpcontent,
+body.settings_page_aerospin-css-loading-spinners #wpbody-content,
+body.settings_page_pure-css-spinners,
+body.settings_page_pure-css-spinners #wpwrap,
+body.settings_page_pure-css-spinners #wpcontent,
+body.settings_page_pure-css-spinners #wpbody-content,
+body.settings_page_pure-css-loading-spinners,
+body.settings_page_pure-css-loading-spinners #wpwrap,
+body.settings_page_pure-css-loading-spinners #wpcontent,
+body.settings_page_pure-css-loading-spinners #wpbody-content,
+body.settings_page_clearpath-spinners,
+body.settings_page_clearpath-spinners #wpwrap,
+body.settings_page_clearpath-spinners #wpcontent,
+body.settings_page_clearpath-spinners #wpbody-content,
+body.settings_page_cp-spinners,
+body.settings_page_cp-spinners #wpwrap,
+body.settings_page_cp-spinners #wpcontent,
+body.settings_page_cp-spinners #wpbody-content,
+.acls-wrap,
+.acls-admin-header,
+.acls-layout,
+.acls-main-column,
+.acls-sidebar-column,
+.acls-card,
+.acls-card-header,
+.acls-card-body,
+.acls-section-intro,
+.acls-examples-box,
+.acls-guide-card,
+.acls-live-preview,
+.acls-preview-overlay {
+	background-attachment: scroll;
+}
+
+/* ==========================================================================
+	SECTION 3B: Top-Level Tabbed Navigation
+	========================================================================== */
+
+.acls-nav-tab-wrapper {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 24px;
+	padding: 0;
+	border-bottom: 2px solid var(--acls-border-soft);
+	background: transparent;
+	background-attachment: scroll;
+}
+
+.acls-nav-tab-wrapper .nav-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 11px 20px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--acls-text-muted);
+	background: var(--acls-surface);
+	border: 1px solid var(--acls-border-soft);
+	border-bottom: none;
+	border-radius: var(--acls-radius-sm) var(--acls-radius-sm) 0 0;
+	transition: all 0.2s ease;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.acls-nav-tab-wrapper .nav-tab:hover {
+	color: var(--acls-primary);
+	background: var(--acls-surface-soft);
+	border-color: var(--acls-border-hover);
+}
+
+.acls-nav-tab-wrapper .nav-tab:focus-visible {
+	outline: 2px solid var(--acls-primary);
+	outline-offset: -2px;
+}
+
+.acls-nav-tab-wrapper .nav-tab-active,
+.acls-nav-tab-wrapper .nav-tab-active:hover,
+.acls-nav-tab-wrapper .nav-tab-active:focus {
+	color: var(--acls-primary-dark);
+	background: #ffffff;
+	border-color: var(--acls-primary);
+	border-top: 3px solid var(--acls-primary);
+	border-bottom: 2px solid #ffffff;
+	margin-bottom: -2px;
+	padding-top: 9px;
+	box-shadow: 0 -3px 10px rgba(21, 87, 192, 0.08);
+}
+
+/* Tab Panes */
+.acls-tab-pane {
+	display: none;
+	animation: cps-tab-fade-in 0.25s ease;
+}
+
+.acls-tab-pane.acls-tab-active {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+@keyframes cps-tab-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Diagnostics Tables */
+.acls-diag-table {
+	width: 100%;
+	margin-top: 12px;
+	border-collapse: collapse;
+	border-radius: var(--acls-radius-sm);
+	overflow: hidden;
+	border: 1px solid var(--acls-border-soft);
+}
+
+.acls-diag-table th,
+.acls-diag-table td {
+	padding: 12px 16px;
+	vertical-align: middle;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.acls-diag-table th {
+	width: 35%;
+	font-weight: 600;
+	color: var(--acls-text);
+	background: var(--acls-surface-soft);
+	border-right: 1px solid var(--acls-border-soft);
+}
+
+.acls-diag-table td {
+	color: var(--acls-text-muted);
+	background: var(--acls-surface);
+}
+
+.acls-diag-table tr:nth-child(even) td {
+	background: var(--acls-surface-subtle);
+}
+
+.acls-diag-table code {
+	background: #edf4ff;
+	color: var(--acls-primary-dark);
+	padding: 3px 7px;
+	border-radius: 4px;
+	font-size: 12px;
+	font-family: monospace;
+}
+
+.acls-color-chip {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border-radius: 3px;
+	vertical-align: middle;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* QA Checklist */
+.acls-checklist {
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.acls-checklist li {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	padding: 14px 16px;
+	background: var(--acls-surface-subtle);
+	border: 1px solid var(--acls-border-soft);
+	border-radius: var(--acls-radius-sm);
+	transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.acls-checklist li:hover {
+	background: var(--acls-surface-soft);
+	border-color: var(--acls-border-hover);
+}
+
+.acls-check-box {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #ecfdf5;
+	color: #059669;
+	font-size: 12px;
+	font-weight: 700;
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+
+.acls-checklist li strong {
+	color: var(--acls-text);
+	font-size: 14px;
+	display: block;
+	margin-bottom: 3px;
+}
+
+.acls-checklist li p {
+	margin: 0;
+	color: var(--acls-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+/* ==========================================================================
+	SECTION 4: Header and Branding
+	========================================================================== */
+
+.acls-admin-header {
+	position: relative;
+	overflow: hidden;
+	margin-bottom: 24px;
+	padding: 0 24px 22px;
+	border: 1px solid var(--acls-border);
+	border-radius: var(--acls-radius);
+	background:
+		radial-gradient(circle at 94% 8%, rgba(127, 212, 255, 0.2), transparent 30%),
+		linear-gradient(135deg, #ffffff 0%, #f4f8ff 75%);
+	background-attachment: scroll;
+	box-shadow: var(--acls-shadow);
+}
+
+.acls-header-accent-bar {
+	margin: 0 -24px 20px;
+	height: 4px;
+	background: linear-gradient(90deg, #0b347b 0%, #1557c0 45%, #7fd4ff 100%);
+}
+
+.acls-header-main {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+.acls-admin-logo {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 58px;
+	height: 58px;
+	flex: 0 0 58px;
+	background: linear-gradient(135deg, #1557c0, #0b347b);
+	border: 2px solid rgba(255, 255, 255, 0.95);
+	border-radius: 16px;
+	box-shadow: 0 8px 20px rgba(21, 87, 192, 0.28);
+	text-decoration: none;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acls-admin-logo:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 26px rgba(21, 87, 192, 0.38);
+}
+
+.acls-apex-icon {
+	display: block;
+	width: 32px;
+	height: 32px;
+}
+
+.acls-brand-monogram {
+	position: absolute;
+	right: 4px;
+	bottom: 2px;
+	font-size: 10px;
+	font-weight: 900;
+	color: #ffffff;
+	letter-spacing: -0.05em;
+	opacity: 0.88;
+}
+
+.acls-header-title {
+	min-width: 0;
+	flex: 1;
+}
+
+.acls-header-title-row {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.acls-admin-title {
+	margin: 0;
+	color: var(--acls-brand-navy);
+	font-size: 24px;
+	font-weight: 750;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+
+.acls-brand-tag {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 10px;
+	background: #edf4ff;
+	border: 1px solid #bfdbfe;
+	border-radius: 999px;
+	color: var(--acls-primary);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+
+.acls-header-version {
+	padding: 3px 9px;
+	background: var(--acls-surface-soft);
+	border: 1px solid var(--acls-border-soft);
+	border-radius: 999px;
+	color: var(--acls-text-muted);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+}
+
+.acls-header-sub {
+	margin: 6px 0 0;
+	color: var(--acls-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.acls-header-actions {
+	display: flex;
+	align-items: center;
+}
+
+.acls-header-brand-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 6px 14px;
+	background: #ffffff;
+	border: 1px solid var(--acls-border);
+	border-radius: 20px;
+	color: var(--acls-text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+	transition: all 0.2s ease;
+}
+
+.acls-header-brand-link:hover {
+	color: var(--acls-primary);
+	border-color: var(--acls-border-hover);
+	background: var(--acls-surface-soft);
+	box-shadow: 0 4px 12px rgba(21, 87, 192, 0.12);
+}
+
+/* ==========================================================================
+	SECTION 5: Cards
+	========================================================================== */
+
+.acls-card {
+	overflow: hidden;
+	background: var(--acls-surface);
+	background-attachment: scroll;
+	border: 1px solid var(--acls-border);
+	border-radius: var(--acls-radius);
+	box-shadow: var(--acls-shadow);
+	transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.acls-card:hover {
+	border-color: var(--acls-border-hover);
+	box-shadow: var(--acls-shadow-hover);
+}
+
+.acls-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 20px;
+	background: linear-gradient(to right, #f4f8ff, #ffffff);
+	border-bottom: 1px solid var(--acls-border-soft);
+}
+
+.acls-card-header h2 {
+	margin: 0;
+	color: var(--acls-brand-navy);
+	font-size: 13px;
+	font-weight: 750;
+	line-height: 1.35;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.acls-card-badge {
+	padding: 2px 8px;
+	background: #edf4ff;
+	border: 1px solid #d0e1fd;
+	border-radius: 999px;
+	color: var(--acls-primary);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.acls-card-badge--blue {
+	background: #1557c0;
+	border-color: #0b347b;
+	color: #ffffff;
+}
+
+.acls-card-count-badge {
+	padding: 2px 8px;
+	background: #f1f5f9;
+	border: 1px solid #cbd5e1;
+	border-radius: 999px;
+	color: #475569;
+	font-size: 11px;
+	font-weight: 650;
+}
+
+.acls-status-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.acls-status-pill--active {
+	background: #ecfdf5;
+	border: 1px solid #a7f3d0;
+	color: #065f46;
+}
+
+.acls-status-pill--inactive {
+	background: #f1f5f9;
+	border: 1px solid #cbd5e1;
+	color: #64748b;
+}
+
+.acls-status-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.acls-card-body {
+	padding: 20px;
+}
+
+.acls-divider {
+	margin: 10px 0;
+	border: 0;
+	border-top: 1px solid var(--acls-border-soft);
+}
+
+/* ==========================================================================
+	SECTION 6: Form Fields and Controls
+	========================================================================== */
+
+.acls-field-row {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	gap: 16px;
+	align-items: start;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--acls-border-soft);
+}
+
+.acls-field-row:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.acls-field-row:first-child {
+	padding-top: 0;
+}
+
+.acls-field-row--full {
+	grid-template-columns: 1fr;
+}
+
+.acls-field-label {
+	padding-top: 6px;
+	color: var(--acls-brand-navy);
+	font-size: 13px;
+	font-weight: 650;
+	line-height: 1.45;
+}
+
+.acls-field-control {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	min-width: 0;
+}
+
+.acls-field-desc,
+.acls-card-body .description {
+	color: var(--acls-text-soft);
+	font-size: 12px;
+	line-height: 1.55;
+	margin: 0;
+}
+
+/* Section Introductions & Inline Guidance */
+.acls-section-intro {
+	padding: 12px 16px;
+	margin-bottom: 18px;
+	background: #f8fafc;
+	border-left: 3px solid var(--acls-primary);
+	border-radius: 4px;
+}
+
+.acls-section-intro p {
+	margin: 0;
+	color: #475569;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.acls-section-subtext {
+	margin: 8px 0 0 !important;
+	color: var(--acls-text-muted) !important;
+	font-size: 12px !important;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.acls-section-subtext .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	color: var(--acls-primary);
+}
+
+.acls-inline-help {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-top: 4px;
+	padding: 8px 12px;
+	background: #f0f7ff;
+	border: 1px solid #dbeafe;
+	border-radius: 6px;
+}
+
+.acls-inline-help-icon {
+	flex-shrink: 0;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.acls-inline-help p {
+	margin: 0;
+	color: #1e40af;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* Reference Pattern Chips & Examples Box */
+.acls-examples-box {
+	margin-top: 10px;
+	padding: 12px 14px;
+	background: #f8fafc;
+	border: 1px dashed #cbd5e1;
+	border-radius: 8px;
+}
+
+.acls-examples-title {
+	display: block;
+	margin-bottom: 8px;
+	color: #475569;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+}
+
+.acls-examples-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.acls-code-chip {
+	display: inline-block;
+	padding: 2px 8px;
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 4px;
+	color: #0f172a;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 11px;
+}
+
+/* Callout Boxes */
+.acls-help-callout {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 18px;
+	border-radius: 8px;
+}
+
+.acls-help-callout--info {
+	background: #f0f7ff;
+	border: 1px solid #bfdbfe;
+}
+
+.acls-help-callout-icon {
+	flex-shrink: 0;
+	font-size: 18px;
+	line-height: 1;
+}
+
+.acls-help-callout-content {
+	flex: 1;
+}
+
+.acls-help-callout-content strong {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--acls-brand-navy);
+	font-size: 13px;
+}
+
+.acls-help-callout-content p {
+	margin: 0 0 8px;
+	color: #334155;
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.acls-help-callout-content p:last-child {
+	margin-bottom: 0;
+}
+
+.acls-card-body input[type="number"],
+.acls-card-body input[type="text"],
+.acls-card-body textarea {
+	width: 100%;
+	max-width: 100%;
+	border-color: #8c8f94;
+	border-radius: var(--acls-radius-sm);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acls-card-body input[type="number"].small-text {
+	width: 110px;
+}
+
+.acls-card-body input[type="number"]:focus,
+.acls-card-body input[type="text"]:focus,
+.acls-card-body textarea:focus {
+	border-color: var(--acls-primary);
+	outline: none;
+	box-shadow: var(--acls-focus);
+}
+
+.acls-card-body textarea.large-text {
+	min-height: 110px;
+	resize: vertical;
+}
+
+.acls-input-inline {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.acls-unit {
+	color: var(--acls-text-muted);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+/* ==========================================================================
+	SECTION 7: Toggles
+	========================================================================== */
+
+.acls-toggle {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	width: fit-content;
+	cursor: pointer;
+}
+
+.acls-toggle input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+
+.acls-toggle-slider {
+	position: relative;
+	width: 42px;
+	height: 24px;
+	flex-shrink: 0;
+	background: #c3c4c7;
+	border-radius: 999px;
+	transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acls-toggle-slider::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	background: #ffffff;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+	transition: transform 0.2s ease;
+}
+
+.acls-toggle:hover .acls-toggle-slider {
+	background: #a7aaad;
+}
+
+.acls-toggle input:checked + .acls-toggle-slider {
+	background: var(--acls-primary);
+}
+
+.acls-toggle:hover input:checked + .acls-toggle-slider {
+	background: var(--acls-primary-dark);
+}
+
+.acls-toggle input:checked + .acls-toggle-slider::after {
+	transform: translateX(18px);
+}
+
+.acls-toggle input:focus-visible + .acls-toggle-slider {
+	box-shadow: var(--acls-focus);
+}
+
+.acls-toggle input:disabled + .acls-toggle-slider {
+	cursor: not-allowed;
+	opacity: 0.58;
+}
+
+/* ==========================================================================
+	SECTION 8: Range Inputs
+	========================================================================== */
+
+.acls-range-wrap {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-width: 360px;
+}
+
+.acls-range {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	max-width: 250px;
+	height: 6px;
+	flex: 1;
+	background: #dcdcde;
+	border-radius: 999px;
+	outline: none;
+	transition: background-color 0.2s ease;
+}
+
+.acls-range:hover {
+	background: #c3c4c7;
+}
+
+.acls-range:focus-visible {
+	box-shadow: var(--acls-focus);
+}
+
+.acls-range::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 18px;
+	height: 18px;
+	background: var(--acls-primary);
+	border: 0;
+	border-radius: 50%;
+	box-shadow: 0 1px 4px rgba(56, 88, 233, 0.35);
+	cursor: pointer;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acls-range::-webkit-slider-thumb:hover {
+	box-shadow: 0 0 0 6px rgba(56, 88, 233, 0.12);
+	transform: scale(1.12);
+}
+
+.acls-range::-moz-range-thumb {
+	width: 18px;
+	height: 18px;
+	background: var(--acls-primary);
+	border: 0;
+	border-radius: 50%;
+	box-shadow: 0 1px 4px rgba(56, 88, 233, 0.35);
+	cursor: pointer;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acls-range::-moz-range-thumb:hover {
+	box-shadow: 0 0 0 6px rgba(56, 88, 233, 0.12);
+	transform: scale(1.12);
+}
+
+.acls-range-value {
+	min-width: 52px;
+	color: #2c3338;
+	font-size: 13px;
+	font-weight: 750;
+	text-align: right;
+}
+
+/* ==========================================================================
+	SECTION 9: Category Tabs
+	========================================================================== */
+
+.acls-category-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 18px;
+}
+
+.acls-cat-tab {
+	padding: 6px 13px;
+	background: #ffffff;
+	border: 1px solid var(--acls-border);
+	border-radius: 999px;
+	color: var(--acls-text-muted);
+	font-size: 12px;
+	font-weight: 650;
+	line-height: 1.3;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.acls-cat-tab:hover {
+	background: var(--acls-primary-soft);
+	border-color: var(--acls-primary-border);
+	color: var(--acls-primary-dark);
+	transform: translateY(-1px);
+}
+
+.acls-cat-tab.active,
+.acls-cat-tab[aria-selected="true"] {
+	background: var(--acls-primary);
+	border-color: var(--acls-primary);
+	color: #ffffff;
+	box-shadow: 0 2px 8px rgba(56, 88, 233, 0.22);
+}
+
+/* ==========================================================================
+	SECTION 10: Spinner Grid
+	========================================================================== */
+
+.acls-spinners-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+	gap: 12px;
+	max-height: 520px;
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding: 4px 6px 6px 2px;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(21, 87, 192, 0.35) var(--acls-surface-soft);
+}
+
+.acls-spinners-grid::-webkit-scrollbar {
+	width: 8px;
+}
+
+.acls-spinners-grid::-webkit-scrollbar-track {
+	background: var(--acls-surface-soft);
+	border-radius: 999px;
+}
+
+.acls-spinners-grid::-webkit-scrollbar-thumb {
+	background: rgba(21, 87, 192, 0.3);
+	border-radius: 999px;
+	border: 2px solid transparent;
+	background-clip: content-box;
+}
+
+.acls-spinners-grid::-webkit-scrollbar-thumb:hover {
+	background: var(--acls-primary);
+	border: 2px solid transparent;
+	background-clip: content-box;
+}
+
+.acls-spinner-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	min-height: 178px;
+	padding: 16px 12px 12px;
+	background: var(--acls-surface-soft);
+	border: 2px solid var(--acls-border-soft);
+	border-radius: var(--acls-radius);
+	text-align: center;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.acls-spinner-card:hover {
+	background: #ffffff;
+	border-color: var(--acls-primary-border);
+	box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+	transform: translateY(-2px);
+}
+
+.acls-spinner-card:focus-visible {
+	border-color: var(--acls-primary);
+	outline: none;
+	box-shadow: var(--acls-focus);
+}
+
+.acls-spinner-card.selected,
+.acls-spinner-card[aria-checked="true"] {
+	background: #ffffff;
+	border-color: var(--acls-primary);
+	box-shadow: 0 4px 12px rgba(56, 88, 233, 0.16);
+}
+
+.acls-spinner-card.acls-hidden-card {
+	display: none;
+}
+
+.acls-spinner-preview-wrap {
+	--acls-color: #1557c0;
+	--acls-secondary: #dbe3ff;
+	--acls-size: 40px;
+
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 72px;
+	min-height: 72px;
+	overflow: hidden;
+	background: #ffffff;
+	border: 1px solid var(--acls-border-soft);
+	border-radius: var(--acls-radius-sm);
+}
+
+.acls-spinner-preview-wrap * {
+	box-sizing: border-box;
+}
+
+.acls-spinner-preview-wrap > .acls-spinner {
+	flex: 0 0 auto;
+}
+
+.acls-spinner-info {
+	width: 100%;
+}
+
+.acls-spinner-category-tag {
+	display: inline-block;
+	margin-bottom: 4px;
+	padding: 1px 6px;
+	background: #f1f5f9;
+	border-radius: 4px;
+	color: #64748b;
+	font-size: 10px;
+	font-weight: 650;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.acls-spinner-name {
+	margin-bottom: 3px;
+	color: var(--acls-brand-navy);
+	font-size: 12px;
+	font-weight: 750;
+	line-height: 1.35;
+}
+
+.acls-spinner-card:hover .acls-spinner-name,
+.acls-spinner-card.selected .acls-spinner-name,
+.acls-spinner-card[aria-checked="true"] .acls-spinner-name {
+	color: var(--acls-primary-dark);
+}
+
+.acls-spinner-desc {
+	color: var(--acls-text-soft);
+	font-size: 11px;
+	line-height: 1.45;
+}
+
+.acls-spinner-check {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	background: var(--acls-primary);
+	border-radius: 50%;
+	box-shadow: 0 2px 6px rgba(56, 88, 233, 0.28);
+	color: #ffffff;
+	font-size: 13px;
+	line-height: 1;
+}
+
+.acls-spinner-card.selected .acls-spinner-check,
+.acls-spinner-card[aria-checked="true"] .acls-spinner-check {
+	display: flex;
+	animation: cps-pop-in 0.22s ease both;
+}
+
+.acls-spinner-check-emoji {
+	display: block;
+	font-size: 13px;
+	line-height: 1;
+}
+
+@keyframes cps-pop-in {
+	0% {
+		opacity: 0;
+		transform: scale(0.7);
+	}
+
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+/* ==========================================================================
+	SECTION 11: Live Preview
+	========================================================================== */
+
+.acls-preview-card-body {
+	padding: 16px;
+}
+
+.acls-live-preview {
+	position: relative;
+	width: 100%;
+	height: 200px;
+	overflow: hidden;
+	background:
+		repeating-conic-gradient(
+			from 45deg,
+			#f8fafc 0% 25%,
+			#e5e7eb 0% 50%
+		)
+		50% / 20px 20px;
+	background-attachment: scroll;
+	border: 1px solid #c3c4c7;
+	border-radius: var(--acls-radius);
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.acls-preview-overlay {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	background: rgba(255, 255, 255, 0.85);
+	transition: background-color 0.2s ease, backdrop-filter 0.2s ease;
+}
+
+#acls-preview-spinner {
+	--acls-color: #1557c0;
+	--acls-secondary: #dbe3ff;
+	--acls-size: 42px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.acls-preview-size-xs #acls-preview-spinner {
+	--acls-size: 24px;
+}
+
+.acls-preview-size-sm #acls-preview-spinner {
+	--acls-size: 34px;
+}
+
+.acls-preview-size-md #acls-preview-spinner {
+	--acls-size: 42px;
+}
+
+.acls-preview-size-lg #acls-preview-spinner {
+	--acls-size: 58px;
+}
+
+.acls-preview-size-xl #acls-preview-spinner {
+	--acls-size: 76px;
+}
+
+.acls-preview-opacity-20 .acls-preview-overlay {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+.acls-preview-opacity-40 .acls-preview-overlay {
+	background: rgba(255, 255, 255, 0.4);
+}
+
+.acls-preview-opacity-60 .acls-preview-overlay {
+	background: rgba(255, 255, 255, 0.6);
+}
+
+.acls-preview-opacity-80 .acls-preview-overlay {
+	background: rgba(255, 255, 255, 0.8);
+}
+
+.acls-preview-opacity-100 .acls-preview-overlay {
+	background: rgba(255, 255, 255, 1);
+}
+
+.acls-preview-blur-0 .acls-preview-overlay {
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+.acls-preview-blur-sm .acls-preview-overlay {
+	backdrop-filter: blur(3px);
+	-webkit-backdrop-filter: blur(3px);
+}
+
+.acls-preview-blur-md .acls-preview-overlay {
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+}
+
+.acls-preview-blur-lg .acls-preview-overlay {
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+}
+
+.acls-prefers-reduced-motion .acls-preview-overlay {
+	transition: none;
+}
+
+.acls-preview-caption {
+	margin-top: 8px;
+	color: var(--acls-text-soft);
+	font-size: 11px;
+	line-height: 1.45;
+	text-align: center;
+}
+
+/* ==========================================================================
+	SECTION 12: Sidebar, Diagnostics, Guide, and Actions
+	========================================================================== */
+
+/* Hero Save Button with WPClearPath.com Gradient */
+.acls-save-btn {
+	width: 100%;
+	border: 1px solid #0e449c !important;
+	border-radius: var(--acls-radius);
+	background: linear-gradient(135deg, #1557c0 0%, #216be9 100%) !important;
+	box-shadow: 0 4px 14px rgba(21, 87, 192, 0.3) !important;
+	color: #ffffff !important;
+	font-size: 14px;
+	font-weight: 750;
+	letter-spacing: 0.01em;
+	text-align: center;
+	text-shadow: none !important;
+	transition: all 0.2s ease !important;
+}
+
+.acls-save-btn:hover,
+.acls-save-btn:focus {
+	background: linear-gradient(135deg, #0b347b 0%, #1557c0 100%) !important;
+	border-color: #0b347b !important;
+	box-shadow: 0 6px 18px rgba(21, 87, 192, 0.42) !important;
+	color: #ffffff !important;
+	transform: translateY(-1px);
+}
+
+.acls-save-btn:active {
+	transform: translateY(1px);
+	box-shadow: 0 2px 6px rgba(21, 87, 192, 0.3) !important;
+}
+
+.acls-save-btn.button-hero {
+	min-height: 46px;
+}
+
+/* Live Preview Stats */
+.acls-preview-stats {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	margin-top: 10px;
+	padding: 8px 12px;
+	background: var(--acls-surface-soft);
+	border: 1px solid var(--acls-border-soft);
+	border-radius: var(--acls-radius-sm);
+}
+
+.acls-preview-stat-item {
+	font-size: 11px;
+	color: var(--acls-text-muted);
+}
+
+.acls-preview-stat-item strong {
+	color: var(--acls-brand-navy);
+}
+
+.acls-stat-label {
+	color: var(--acls-text-soft);
+}
+
+/* System Diagnostics Card */
+.acls-diagnostics-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.acls-diagnostics-list li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 7px 0;
+	border-bottom: 1px solid var(--acls-border-soft);
+	font-size: 12px;
+	color: var(--acls-text);
+}
+
+.acls-diagnostics-list li:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.acls-diag-label {
+	color: var(--acls-text-soft);
+	font-weight: 500;
+}
+
+.acls-text-success {
+	color: #059669;
+	font-weight: 700;
+}
+
+/* Best Practices Tips Card */
+.acls-tips-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.acls-tips-list li {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 10px 12px;
+	background: var(--acls-surface-soft);
+	border: 1px solid var(--acls-border-soft);
+	border-radius: var(--acls-radius-sm);
+}
+
+.acls-tip-badge {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--acls-brand-navy);
+}
+
+.acls-tips-list p {
+	margin: 0;
+	color: var(--acls-text-soft);
+	font-size: 11.5px;
+	line-height: 1.5;
+}
+
+/* WPClearPath.com Ecosystem Card (Discrete link, strictly NO 'Support') */
+.acls-brand-card {
+	background:
+		radial-gradient(circle at 95% 10%, rgba(127, 212, 255, 0.22), transparent 35%),
+		linear-gradient(145deg, #f4f8ff 0%, #ffffff 80%) !important;
+	border: 1px solid rgba(21, 87, 192, 0.2) !important;
+}
+
+.acls-brand-card-content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.acls-brand-logo-small {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 10px;
+	background: linear-gradient(135deg, #1557c0, #0b347b);
+	border-radius: 12px;
+	box-shadow: 0 4px 12px rgba(21, 87, 192, 0.25);
+}
+
+.acls-brand-initials {
+	position: absolute;
+	right: 3px;
+	bottom: 1px;
+	font-size: 8px;
+	font-weight: 900;
+	color: #ffffff;
+	opacity: 0.9;
+}
+
+.acls-brand-card-title {
+	margin: 0 0 6px;
+	color: var(--acls-brand-navy);
+	font-size: 14px;
+	font-weight: 750;
+	letter-spacing: -0.01em;
+}
+
+.acls-brand-tagline {
+	margin: 0 0 14px;
+	color: var(--acls-text-muted);
+	font-size: 12px;
+	line-height: 1.55;
+}
+
+.acls-brand-card-footer {
+	width: 100%;
+}
+
+.acls-brand-discrete-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	padding: 9px 16px;
+	background: #ffffff;
+	border: 1px solid var(--acls-border);
+	border-radius: var(--acls-radius-sm);
+	color: var(--acls-primary);
+	font-size: 12px;
+	font-weight: 700;
+	text-decoration: none;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+	transition: all 0.2s ease;
+}
+
+.acls-brand-discrete-link:hover,
+.acls-brand-discrete-link:focus {
+	background: var(--acls-primary-soft);
+	border-color: var(--acls-primary);
+	color: var(--acls-primary-dark);
+	box-shadow: 0 4px 12px rgba(21, 87, 192, 0.16);
+	transform: translateY(-1px);
+}
+
+/* ==========================================================================
+	SECTION 13: Inline Guide & Developer Reference
+	========================================================================== */
+
+.acls-guide-card {
+	border-color: rgba(21, 87, 192, 0.2);
+}
+
+.acls-guide-accordions {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.acls-accordion {
+	border: 1px solid var(--acls-border-soft);
+	border-radius: var(--acls-radius-sm);
+	background: #ffffff;
+	overflow: hidden;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acls-accordion[open] {
+	border-color: rgba(21, 87, 192, 0.25);
+	box-shadow: 0 2px 8px rgba(16, 35, 63, 0.04);
+}
+
+.acls-accordion-summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 13px 16px;
+	background: var(--acls-surface-soft);
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 0.2s ease;
+}
+
+.acls-accordion-summary:hover {
+	background: #edf4ff;
+}
+
+.acls-accordion-title {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--acls-brand-navy);
+}
+
+.acls-accordion-chevron {
+	font-size: 14px;
+	color: var(--acls-text-muted);
+	transition: transform 0.2s ease;
+}
+
+.acls-accordion[open] .acls-accordion-chevron {
+	transform: rotate(180deg);
+}
+
+.acls-accordion-content {
+	padding: 16px;
+	border-top: 1px solid var(--acls-border-soft);
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.acls-steps-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.acls-steps-list li {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	padding: 10px 14px;
+	background: var(--acls-surface-soft);
+	border-left: 3px solid var(--acls-primary);
+	border-radius: 4px;
+}
+
+.acls-steps-list li strong {
+	color: var(--acls-brand-navy);
+	font-size: 13px;
+}
+
+.acls-steps-list li span {
+	color: #475569;
+	font-size: 12.5px;
+}
+
+/* Recipe Grid */
+.acls-recipe-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
+	margin-top: 10px;
+}
+
+.acls-recipe-item {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	padding: 12px;
+	background: var(--acls-surface-soft);
+	border: 1px solid var(--acls-border-soft);
+	border-radius: var(--acls-radius-sm);
+}
+
+.acls-recipe-item h4 {
+	margin: 0 0 4px;
+	color: var(--acls-brand-navy);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.acls-recipe-item code {
+	display: block;
+	padding: 2px 6px;
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 4px;
+	color: #1e293b;
+	font-size: 11px;
+	font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Guide Table */
+.acls-guide-table {
+	width: 100%;
+	margin-top: 10px;
+	border-collapse: collapse;
+	font-size: 12px;
+}
+
+.acls-guide-table th {
+	padding: 8px 10px;
+	background: var(--acls-surface-soft);
+	border-bottom: 2px solid var(--acls-border-soft);
+	color: var(--acls-brand-navy);
+	font-weight: 700;
+	text-align: left;
+}
+
+.acls-guide-table td {
+	padding: 8px 10px;
+	border-bottom: 1px solid var(--acls-border-soft);
+	color: #334155;
+}
+
+.acls-guide-table tr:last-child td {
+	border-bottom: 0;
+}
+
+.acls-badge-code {
+	display: inline-block;
+	padding: 1px 6px;
+	background: #edf4ff;
+	border-radius: 4px;
+	color: var(--acls-primary);
+	font-size: 10px;
+	font-weight: 700;
+}
+
+/* FAQ Items */
+.acls-faq-item {
+	padding: 10px 0;
+	border-bottom: 1px solid var(--acls-border-soft);
+}
+
+.acls-faq-item:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.acls-faq-item strong {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--acls-brand-navy);
+	font-size: 12.5px;
+}
+
+.acls-faq-item p {
+	margin: 0;
+	color: #475569;
+	font-size: 12px;
+	line-height: 1.55;
+}
+
+/* ==========================================================================
+	SECTION 14: Custom CSS Pause Card
+	========================================================================== */
+
+#acls-card-custom-css .acls-card-body p {
+	max-width: 740px;
+	margin-top: 0;
+	color: var(--acls-text-muted);
+	line-height: 1.6;
+}
+
+#acls-card-custom-css .acls-card-body p:last-of-type {
+	margin-bottom: 0;
+}
+
+.acls-form-actions-bottom {
+	margin-top: 16px;
+}
+
+/* ==========================================================================
+	SECTION 14: WordPress Color Picker Adjustments
+	========================================================================== */
+
+.acls-wrap .wp-picker-container {
+	display: inline-block;
+	max-width: 100%;
+}
+
+.acls-wrap .wp-picker-container .wp-color-result.button {
+	margin: 0 6px 0 0;
+	border-radius: 6px;
+}
+
+.acls-wrap .wp-picker-input-wrap input[type="text"].wp-color-picker {
+	width: 100px;
+}
+
+.acls-wrap .wp-picker-holder {
+	position: relative;
+	z-index: 10;
+}
+
+/* ==========================================================================
+	SECTION 15: Reduced Motion
+	========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+	.acls-wrap *,
+	.acls-wrap *::before,
+	.acls-wrap *::after {
+		animation-duration: 0.001ms;
+		animation-iteration-count: 1;
+		scroll-behavior: auto;
+		transition-duration: 0.001ms;
+	}
+
+	.acls-admin-logo:hover,
+	.acls-spinner-card:hover,
+	.acls-cat-tab:hover,
+	.acls-card:hover {
+		transform: none;
+	}
+}
+
+.acls-prefers-reduced-motion .acls-spinner,
+.acls-prefers-reduced-motion .acls-spinner *,
+.acls-prefers-reduced-motion #acls-preview-spinner,
+.acls-prefers-reduced-motion #acls-preview-spinner * {
+	animation-duration: 0.001ms;
+	animation-iteration-count: 1;
+	transition-duration: 0.001ms;
+}
+
+/* ==========================================================================
+	SECTION 16: Responsive Design
+	========================================================================== */
+
+@media (max-width: 1100px) {
+	.acls-layout {
+		grid-template-columns: minmax(0, 1fr) 300px;
+		gap: 18px;
+	}
+
+	.acls-field-row {
+		grid-template-columns: 180px minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 960px) {
+	.acls-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.acls-sticky-card {
+		position: static;
+	}
+
+	.acls-sidebar-column {
+		order: -1;
+	}
+}
+
+@media (max-width: 782px) {
+	.acls-wrap {
+		margin-top: 16px;
+	}
+
+	.acls-admin-header {
+		padding: 0 16px 16px;
+	}
+
+	.acls-header-accent-bar {
+		margin: 0 -16px 14px;
+	}
+
+	.acls-header-main {
+		flex-wrap: wrap;
+		gap: 14px;
+	}
+
+	.acls-admin-logo {
+		width: 48px;
+		height: 48px;
+		flex-basis: 48px;
+	}
+
+	.acls-admin-title {
+		font-size: 20px;
+	}
+
+	.acls-header-actions {
+		width: 100%;
+		justify-content: flex-start;
+	}
+
+	.acls-field-row {
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+
+	.acls-field-label {
+		padding-top: 0;
+	}
+
+	.acls-spinners-grid {
+		grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+	}
+
+	.acls-range-wrap {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.acls-range {
+		max-width: 100%;
+	}
+
+	.acls-range-value {
+		text-align: left;
+	}
+
+	.acls-card-body input[type="number"].small-text {
+		width: 130px;
+	}
+
+	.acls-nav-tab-wrapper {
+		gap: 4px;
+	}
+
+	.acls-nav-tab-wrapper .nav-tab {
+		flex: 1 1 calc(50% - 4px);
+		justify-content: center;
+		padding: 9px 12px;
+		font-size: 13px;
+		text-align: center;
+	}
+}
+
+@media (max-width: 480px) {
+	.acls-card-body,
+	.acls-card-header {
+		padding: 14px;
+	}
+
+	.acls-admin-header {
+		gap: 12px;
+	}
+
+	.acls-header-title {
+		flex-basis: calc(100% - 58px);
+	}
+
+	.acls-header-version {
+		margin-left: 0;
+	}
+
+	.acls-spinners-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.acls-category-tabs {
+		gap: 6px;
+	}
+
+	.acls-cat-tab {
+		flex: 1 1 auto;
+		text-align: center;
+	}
+
+	.acls-live-preview {
+		height: 170px;
+	}
+
+	.acls-input-inline {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}
+
+/* ==========================================================================
+	SECTION 17: Print
+	========================================================================== */
+
+@media print {
+	.acls-sidebar-column,
+	.acls-category-tabs,
+	.acls-save-btn,
+	.acls-form-actions-bottom {
+		display: none;
+	}
+
+	.acls-layout {
+		display: block;
+	}
+
+	.acls-card {
+		box-shadow: none;
+		break-inside: avoid;
+	}
+
+	.acls-spinners-grid {
+		max-height: none;
+		overflow: visible;
+	}
+
+	.acls-admin-header {
+		box-shadow: none;
+	}
+}
