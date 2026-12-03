@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 |
 */
 
-if ( ! class_exists( 'AeroSpin_CSS_Loading_Spinners_Helpers' ) ) {
+if ( ! class_exists( 'ACLS_Helpers' ) ) {
 
 	/**
 	 * Static helper utilities for AeroSpin CSS Loading Spinners.

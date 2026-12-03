@@ -22,7 +22,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 |
 */
 
-if ( ! class_exists( 'AeroSpin_CSS_Loading_Spinners_Uninstall' ) ) {
+if ( ! class_exists( 'ACLS_Uninstall' ) ) {
 
 	/**
 	 * Handles complete plugin data removal.
@@ -107,6 +107,8 @@ if ( ! class_exists( 'AeroSpin_CSS_Loading_Spinners_Uninstall' ) ) {
 				'Pure_CSS_Spinners_settings_cache',
 				'Pure_CSS_Spinners_spinner_categories',
 				'cps_settings_messages',
+				'cps_settings_cache',
+				'cps_spinner_categories',
 				'cp_spinners_settings_cache',
 				'cp_spinners_spinner_categories',
 			);

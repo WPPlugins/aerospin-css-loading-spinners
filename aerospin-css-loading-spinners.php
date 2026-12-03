@@ -4,7 +4,7 @@
  * Plugin Name:       AeroSpin CSS Loading Spinners
  * Plugin URI:        https://wpclearpath.com/aerospin-css-loading-spinners
  * Description:       AeroSpin CSS Loading Spinners is a lightweight loading utility for WordPress that displays customizable, accessible frontend loaders during page navigation transitions and form submissions. Choose from 100 modern CSS spinner animations, control colors and sizing, and manage display behavior from a focused admin interface.
- * Version:           1.1.6
+ * Version:           1.1.7
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            WPClearPath.com
@@ -38,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 */
 
 if ( ! defined( 'ACLS_VERSION' ) ) {
-	define( 'ACLS_VERSION', '1.1.6' );
+	define( 'ACLS_VERSION', '1.1.7' );
 }
 
 if ( ! defined( 'ACLS_MINIMUM_WP_VERSION' ) ) {
@@ -230,7 +230,7 @@ if ( ! defined( 'Pure_CSS_Spinners_REQUIRED_CAPABILITY' ) ) {
 |
 */
 
-if ( ! class_exists( 'AeroSpin_CSS_Loading_Spinners_Bootstrap' ) ) {
+if ( ! class_exists( 'ACLS_Bootstrap' ) ) {
 
 	/**
 	 * Handles the initial environment checks and file inclusions.
@@ -430,7 +430,7 @@ if ( ! class_exists( 'AreoSpin_Css_Loading_Spinners_Bootstrap' ) ) {
 |
 */
 
-if ( ! class_exists( 'AeroSpin_CSS_Loading_Spinners' ) ) {
+if ( ! class_exists( 'ACLS_Plugin' ) ) {
 
 	/**
 	 * Main plugin bootstrap class.

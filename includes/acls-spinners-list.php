@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 |
 */
 
-if ( ! class_exists( 'AeroSpin_CSS_Loading_Spinners_List' ) ) {
+if ( ! class_exists( 'ACLS_Spinners_List' ) ) {
 
 	/**
 	 * Static spinner registry provider.

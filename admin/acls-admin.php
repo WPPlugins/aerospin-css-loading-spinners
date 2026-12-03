@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 |
 */
 
-if ( ! class_exists( 'AeroSpin_CSS_Loading_Spinners_Admin' ) ) {
+if ( ! class_exists( 'ACLS_Admin' ) ) {
 
 	/**
 	 * Admin controller for AeroSpin CSS Loading Spinners.
@@ -1757,10 +1757,13 @@ if ( ! class_exists( 'AeroSpin_CSS_Loading_Spinners_Admin' ) ) {
 		 * @return string
 		 */
 		private function get_plugin_version() {
+			if ( defined( 'ACLS_VERSION' ) ) {
+				return ACLS_VERSION;
+			}
 			if ( defined( 'AEROSPIN_CSS_LOADING_SPINNERS_VERSION' ) ) {
 				return AEROSPIN_CSS_LOADING_SPINNERS_VERSION;
 			}
-			return '1.1.6';
+			return '1.1.7';
 		}
 
 		/**
@@ -1778,7 +1781,7 @@ if ( ! class_exists( 'AeroSpin_CSS_Loading_Spinners_Admin' ) ) {
 			} elseif ( defined( 'AEROSPIN_CSS_LOADING_SPINNERS_PLUGIN_URL' ) ) {
 				$plugin_url = AEROSPIN_CSS_LOADING_SPINNERS_PLUGIN_URL;
 			} else {
-				$plugin_url = plugin_dir_url( dirname( __DIR__ ) );
+				$plugin_url = plugin_dir_url( __DIR__ );
 			}
 
 			return $plugin_url . $relative_path;

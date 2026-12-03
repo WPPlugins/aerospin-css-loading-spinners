@@ -5,7 +5,7 @@ Tags: loading, spinner, preloader, animation, page loader
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,12 @@ Visit WPClearPath.com for plugin documentation, updates, and more WPClearPath.co
 
 == Changelog ==
 
+= 1.1.7 =
+* Fixed `class_exists()` guard mismatches in bootstrap, admin, helpers, spinner registry, and uninstall classes to match `ACLS_*` class names.
+* Fixed `ACLS_Admin::get_plugin_version()` to check `ACLS_VERSION` first and updated fallback version strings to `1.1.7`.
+* Fixed fallback `plugin_dir_url( __DIR__ )` resolution in admin and public asset loaders.
+* Added missing legacy `cps_settings_cache` and `cps_spinner_categories` transient keys to uninstall cleanup.
+
 = 1.1.6 =
 * Renamed plugin to AeroSpin CSS Loading Spinners (slug: aerospin-css-loading-spinners) with aliases for AreoSpin_Css_Loading_Spinners and Pure_CSS_Spinners.
 * Added full backward-compatibility layer for legacy Pure_CSS_Spinners classes, functions, filters, actions, transients, and custom JS events.
@@ -203,6 +209,9 @@ Visit WPClearPath.com for plugin documentation, updates, and more WPClearPath.co
 * Added settings panel with spinner selection, color controls, overlay controls, timing controls, and exclusion rules.
 
 == Upgrade Notice ==
+
+= 1.1.7 =
+Maintenance release fixing class guard checks, fallback asset URL/version resolution, and legacy transient uninstall cleanup.
 
 = 1.1.6 =
 Updated plugin name to AeroSpin CSS Loading Spinners and slug to aerospin-css-loading-spinners in compliance with WordPress.org guidelines.

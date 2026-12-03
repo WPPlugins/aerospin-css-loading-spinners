@@ -191,8 +191,8 @@ if ( ! class_exists( 'ACLS_Public' ) ) {
 				return;
 			}
 
-			$plugin_url = defined( 'ACLS_PLUGIN_URL' ) ? ACLS_PLUGIN_URL : ( defined( 'Pure_CSS_Spinners_PLUGIN_URL' ) ? Pure_CSS_Spinners_PLUGIN_URL : plugin_dir_url( dirname( __DIR__ ) ) );
-			$version    = defined( 'ACLS_VERSION' ) ? ACLS_VERSION : ( defined( 'Pure_CSS_Spinners_VERSION' ) ? Pure_CSS_Spinners_VERSION : '1.1.6' );
+			$plugin_url = defined( 'ACLS_PLUGIN_URL' ) ? ACLS_PLUGIN_URL : ( defined( 'Pure_CSS_Spinners_PLUGIN_URL' ) ? Pure_CSS_Spinners_PLUGIN_URL : plugin_dir_url( __DIR__ ) );
+			$version    = defined( 'ACLS_VERSION' ) ? ACLS_VERSION : ( defined( 'Pure_CSS_Spinners_VERSION' ) ? Pure_CSS_Spinners_VERSION : '1.1.7' );
 
 			// Enqueue the primary frontend stylesheet.
 			wp_enqueue_style(
@@ -264,8 +264,8 @@ if ( ! class_exists( 'ACLS_Public' ) ) {
 				return;
 			}
 
-			$plugin_url = defined( 'ACLS_PLUGIN_URL' ) ? ACLS_PLUGIN_URL : ( defined( 'Pure_CSS_Spinners_PLUGIN_URL' ) ? Pure_CSS_Spinners_PLUGIN_URL : plugin_dir_url( dirname( __DIR__ ) ) );
-			$version    = defined( 'ACLS_VERSION' ) ? ACLS_VERSION : ( defined( 'Pure_CSS_Spinners_VERSION' ) ? Pure_CSS_Spinners_VERSION : '1.1.6' );
+			$plugin_url = defined( 'ACLS_PLUGIN_URL' ) ? ACLS_PLUGIN_URL : ( defined( 'Pure_CSS_Spinners_PLUGIN_URL' ) ? Pure_CSS_Spinners_PLUGIN_URL : plugin_dir_url( __DIR__ ) );
+			$version    = defined( 'ACLS_VERSION' ) ? ACLS_VERSION : ( defined( 'Pure_CSS_Spinners_VERSION' ) ? Pure_CSS_Spinners_VERSION : '1.1.7' );
 
 			// Enqueue the admin preview styles.
 			wp_enqueue_style(
